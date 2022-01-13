@@ -13,7 +13,7 @@ Remember that there are two components involved here, both with their different 
 
 Whenever _teslajsonpy_ receives an `update()`-request from Home Assistant, it will scan Teslas servers for a list of cars.  The list will show which cars are awake, and which ones are sleeping.
 
-For each car that is online (e.g. "awake") it will then check another timer, the `polling_interval` - which _is_ configureable and defaults to 660 seconds.  If the cars status was updated _more_ than `polling_interval` seconds ago, _teslajsonpy_ will do another API request to Tesla to fetch the full status information about that car and then update Home Assistant.
+For each car that is online (e.g. "awake") it will then check another timer, the `polling_interval` - which _is_ configureable and defaults to 660 seconds.  If the cars status was updated _at least_ `polling_interval` seconds ago, _teslajsonpy_ will do another API request to Tesla to fetch the full status information about that car and then update Home Assistant.
 
 It the car is currently in drive (or reverse), `polling_interval` is internally and temporarily adjusted to every 60 seconds if it is configured to be more than 60 seconds to ensure location updates, speed etc. are updated within a reasonable timeframe.  
 
@@ -32,7 +32,7 @@ All the examples assume that the car is parked, awake and not in service.
 
 - Every minute, Teslas servers are scanned to check the online status of all cars.
 - If any cars are online (awake) we check what time we last did a full poll of that car.
-- If this was more than _660_ seconds ago (`polling_interval`), we will do a new, full poll of the car.
+- If this was at least _660_ seconds ago (`polling_interval`), we will do a new, full poll of the car.
 
 This will update the car status (locks, charge status etc) of all online (awake) cars every 11 minutes.  Sleeping cars are never polled, and driving cars are polled every 60 seconds (not configureable).
 
@@ -47,7 +47,7 @@ As long as the car is still awake at 12:12:00, another full poll of the car is d
 
 - Every minute, Teslas servers are scanned to check the online status of all cars.
 - If any cars are online (awake) we check what time we last did a full poll of that car.
-- If this was more than 60 seconds ago (`polling_interval`), we will do another full poll of the car.
+- If this was at least 60 seconds ago (`polling_interval`), we will do another full poll of the car.
 
 Due to the problem with polling slips described above, this means that a car might be polled (and Home Assistant updated) only every 2 minutes when polling interval is set to 60 seconds.
 
@@ -55,7 +55,7 @@ Due to the problem with polling slips described above, this means that a car mig
 
 - Every minute, Teslas servers are scanned to check the online status of all cars.
 - If any cars are online (awake) we check what time we last did a full poll of that car.
-- If this was more than 30 seconds ago (which it always is, because we only check every 60 seconds), we will do another full poll of the car.
+- If this was at least than 30 seconds ago (which it always is, because we only check every 60 seconds), we will do another full poll of the car.
 
 So this ensures that Home Assistant always have the latest (no more than 1 minute old) data, as long as the car is online (awake).
 
