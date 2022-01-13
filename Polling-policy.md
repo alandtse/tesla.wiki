@@ -24,8 +24,6 @@ So to sum it up. A list of all cars is fetched from Tesla every 60 seconds, but 
 ## The polling switch
 In the integration, there is a _Polling Switch_ for each car.  If this switch is set to "off", no polling of that car is done.  This switch can be turned off if you want to make sure the integration will not touch a car, e.g. if you are going to be parked for a long time and want to preserve as much energy as possible.  
 
-Be aware that the `polling_interval` is common for all cars.  So adjusting the `polling_interval` will affect how often _all_ cars are polled.  If you set a low polling interval, you can use the "Polling Switch" for each car to disable/enable polling of that particular car. 
-
 ## Some examples
 
 All the examples assume that the car is parked, awake and not in service.
@@ -65,6 +63,8 @@ _The data will never be updated more frequently than every minute, as that is th
 
 ### Changing the polling interval
 
+Be aware that the `polling_interval` is common for all cars.  So adjusting the `polling_interval` will affect how often _all_ cars are polled.  If you set a low polling interval, you can use the _Polling Switch_ for each car to disable/enable polling of that particular car. 
+
 The `polling_interval` is set as part of the configuration of this integration.
 
 It can also be changed temporarily using a service call (_PR pending_):
@@ -76,9 +76,9 @@ data:
 ```
 _Internally, Home Assistant calls this "scan_interval", hence the slightly confusing name of the parameter._
 
-This allows you to dynamically adjust the `polling_interval` based on criteria such as the battery SOC, where the car is parked etc. to ensure you get the most updated information when you need it, while at the same time making sure that the car can enter sleep mode when you need to preserve energy.
+This allows you to dynamically adjust the `polling_interval` based on criteria such as the battery SOC, where the car is parked etc. to ensure you get the most updated information when you need it, while at the same time making sure that the car can enter sleep mode when you need to preserve energy.  But remember that if you have more than one car, all cars polling interval is affected by this.
 
-Note that changing the `polling_interval` using the service call wil _not_ affect the value set in the configuration of the integration.  So after a restart of Home Assistant, `polling_interval` is set back to the _configured_ value, not the last value set by the service call.  To ensure the least chance of keeping the car awake unintentionally, we strongly suggest setting the `polling_interval` to a reasonably high value (or leaving it as default) in the configuration, and lowering it using the service call only when needed.  That way, e.g. a restart of Home Assistant will not suddenly drain your battery while parked somewhere remote.
+Note that changing the `polling_interval` using the service call wil _not_ modify the value set in the configuration of the integration.  So after a restart of Home Assistant, `polling_interval` is set back to the _configured_ value, not the last value set by the service call.  To ensure the least chance of keeping the car awake unintentionally, we strongly suggest setting the `polling_interval` to a reasonably high value (or leaving it as default) in the configuration, and lowering it using the service call only when needed.  That way, e.g. a restart of Home Assistant will not suddenly drain your battery while parked somewhere remote.
 
 ## Sleeping and waking up
 
@@ -125,8 +125,8 @@ And either
 
 - Sentry mode is on or ...
 - HVAC is on or ...
+- The car was parked or was waked up less than 10 minutes ago or ...
 - The car is connected to a charger (even if it is not actively charging)
-- The car was parked or was waked up less than 10 minutes ago
 
 This will allow you to get more recent data from your car for e.g. statistical purposes as long as a charger is connected.  It will also keep polling the car every `polling_interval` seconds for 10 minutes after you park or after the car is woken.  This is to ensure that you get refreshed data if the car is woken because someone opens a door or unlocks the car without starting the car.
 
