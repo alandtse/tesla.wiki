@@ -24,7 +24,7 @@ So to sum it up. A list of all cars is fetched from Tesla every 60 seconds, but 
 ## The polling switch
 In the integration, there is a _Polling Switch_ for each car.  If this switch is set to "off", no polling of that car is done.  This switch can be turned off if you want to make sure the integration will not touch a car, e.g. if you are going to be parked for a long time and want to preserve as much energy as possible.  
 
-Be aware that the `polling_interval` is common for all cars.  So adjusting the `polling_interval` will affect how often _all_ cars are polled.  You can not adjust this on a per car basis.  If you set a low polling interval, you can use the "Polling Switch" for each car to disable/enable polling of that particular car. 
+Be aware that the `polling_interval` is common for all cars.  So adjusting the `polling_interval` will affect how often _all_ cars are polled.  If you set a low polling interval, you can use the "Polling Switch" for each car to disable/enable polling of that particular car. 
 
 ## Some examples
 
