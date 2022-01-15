@@ -9,7 +9,7 @@
 Remember that there are two components involved here, both with their different timers.
 
 - The Home Assistant Integration (this repo). Here we have a static timer (not configurable) that will run an "update" every 60 seconds.
-- This "update" done towards [teslajsonpy](https://github.com/zabuldon/teslajsonpy), which is the component that is talking with Teslas APIs to update the data.
+- This "update" is done towards [teslajsonpy](https://github.com/zabuldon/teslajsonpy), which is the component that is talking with Teslas APIs to update the data.
 
 Whenever _teslajsonpy_ receives an `update()`-request from Home Assistant, it will scan Teslas servers for a list of cars.  The list will show which cars are awake, and which ones are sleeping.
 
