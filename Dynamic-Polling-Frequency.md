@@ -1,8 +1,4 @@
-**NB!**
-
-**This is a work in progress and depend on a number of PRs for both teslajsonpy and tesla_custom before it can be used.**
-
-**The service to adjust the _Polling Interval_ is NOT available in the current release if this integration.**
+### The features in this page requires version 1.5.0 of the tesla_custom integration.
 
 ***
 
