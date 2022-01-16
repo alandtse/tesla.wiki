@@ -1,8 +1,5 @@
-**NB!**
-
-**This is a work in progress.  Some of the information in this page is dependent on pending PRs for both teslajsonpy and the tesla_custom component.**
+**Some of the information in this page relates only to version 1.5.0 or higher of the tesla_custom integration.**
 ***
-
 
 # How polling works
 
@@ -67,7 +64,7 @@ Be aware that the `polling_interval` is common for all cars.  So adjusting the `
 
 The `polling_interval` is set as part of the configuration of this integration.
 
-It can also be changed temporarily using a service call (_PR pending_):
+It can also be changed temporarily using a service call:
 
 ```
 service: tesla_custom.polling_interval
@@ -90,7 +87,7 @@ But if you want to keep track of e.g. SOC etc on a regular interval, you need to
 
 Also, it might be tempting to adjust the `polling_interval` to ensure that the data is refreshed more often than every 11 minutes. But keep an eye on the car status to make sure it is allowed to sleep if you lower that interval.
 
-## Polling Policy (PR pending)
+## Polling Policy
 
 The _Polling Policy_ controls how aggressively we will poll the full status of a car. While the polling is normally done every `polling_interval` seconds, it is also dependent on other factors.
 
