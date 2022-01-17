@@ -1,6 +1,6 @@
 There are a few settings for a car that can only be set using the API-calls.
 
-One of them is the setting of the charge limit.  To simplify this, you can easily create a script:
+One of them is the setting of the charge limit.  To simplify this, you can easily create a script.  The info here is only available as an example.
 
 ## Script
 ```
