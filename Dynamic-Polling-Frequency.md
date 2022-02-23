@@ -137,7 +137,7 @@ After the car is parked for a while without a connected charger, we adjust the _
 
 ```
 
-### Start driving or park the car with multiple cars:
+### Start driving or park the car with multiple cars (requires version 1.6.0):
 
 
 When the car starts driving, we adjust the polling interval down
