@@ -46,7 +46,6 @@ Again, read [this page](https://github.com/alandtse/tesla/wiki/Polling-policy) i
         scan_interval: 30
 ```
 
-
 We also adjust the polling interval down to 30 seconds on HA startup if the car is driving.  We add a delay to ensure that everything is settled before we try to adjust the interval.
 
 
@@ -134,6 +133,48 @@ After the car is parked for a while without a connected charger, we adjust the _
   action:
     - service: tesla_custom.polling_interval
       data:
+        scan_interval: 660
+
+```
+
+### Start driving or park the car with multiple cars:
+
+
+When the car starts driving, we adjust the polling interval down
+```
+- alias: Tesla set polling time short when car is driving
+  description: We adjust the Polling Interval down from the configured value if we are driving
+  trigger:
+    - platform: state
+      entity_id: 
+        - binary_sensor.carA_parking_brake_sensor
+        - binary_sensor.carB_parking_brake_sensor
+      to: "off"
+  action:
+    - service: tesla_custom.polling_interval
+      data:
+        vin: "{{ state_attr('binary_sensor.' ~ trigger.entity_id.split('.')[1].split('_')[0] ~ '_online_sensor','vin') }}"
+        scan_interval: 30
+```
+After the car is parked for a while without a connected charger, we adjust the _Polling Interval_ up to allow the car to sleep.
+
+```
+- alias: Tesla set polling time long when car is parked
+  description: We adjust the Polling Interval up to the configured value when we are parked if the charger is not connected
+  trigger:
+    - platform: state
+      entity_id: 
+        - binary_sensor.carA_parking_brake_sensor
+        - binary_sensor.carB_parking_brake_sensor
+      to: "on"
+      for: "00:15:00"
+  condition:
+    - condition: template
+      value_template: "{{ is_state('binary_sensor.' ~ trigger.entity_id.split('.')[1].split('_')[0] ~ '_charger_sensor', 'off') }}"
+  action:
+    - service: tesla_custom.polling_interval
+      data:
+        vin: "{{ state_attr('binary_sensor.' ~ trigger.entity_id.split('.')[1].split('_')[0] ~ '_online_sensor','vin') }}"
         scan_interval: 660
 
 ```
