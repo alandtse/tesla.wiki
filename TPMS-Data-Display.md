@@ -8,6 +8,7 @@ With version 2.0 of this integration it is now possible to use now exposed vehic
 
 ### Sensors Setup
 [Template](https://www.home-assistant.io/integrations/template/) Sensor can be used to extract state attributes as individual sensors.
+
 4 Template sensors can be set up:
 ```
 template:
