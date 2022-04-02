@@ -34,6 +34,7 @@ template:
         unit_of_measurement: "PSI"
 ```
 Extra steps with intermediate variable were added to remove "Unavailable" TPMS sensor state values and keep actual values visible.
+
 If you want to have values in kPa instead of PSI, replace `tpms|round(2)` with `(tpms*14.5)|round(1)` and change units.
 
 ### Display
