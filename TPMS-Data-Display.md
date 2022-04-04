@@ -17,26 +17,26 @@ template:
         state: >
           {% set tpms = state_attr("sensor.model_3_vehicle_state_data_sensor", "tpms_pressure_fl") %}
           {{ tpms|round(2) if tpms != None else states('sensor.tesla_tpms_fl') }}
-        unit_of_measurement: "PSI"
+        unit_of_measurement: "kPa"
       - name: "Tesla TPMS FR"
         state:  >
           {% set tpms = state_attr("sensor.model_3_vehicle_state_data_sensor", "tpms_pressure_fr") %}
           {{ tpms|round(2) if tpms != None else states('sensor.tesla_tpms_fr') }}
-        unit_of_measurement: "PSI"
+        unit_of_measurement: "kPa"
       - name: "Tesla TPMS RL"
         state:  >
           {% set tpms = state_attr("sensor.model_3_vehicle_state_data_sensor", "tpms_pressure_rl") %}
           {{ tpms|round(2) if tpms != None else states('sensor.tesla_tpms_rl') }}
-        unit_of_measurement: "PSI"
+        unit_of_measurement: "kPa"
       - name: "Tesla TPMS RR"
         state:  >
           {% set tpms = state_attr("sensor.model_3_vehicle_state_data_sensor", "tpms_pressure_rr") %}
           {{ tpms|round(2) if tpms != None else states('sensor.tesla_tpms_rr') }}
-        unit_of_measurement: "PSI"
+        unit_of_measurement: "kPa"
 ```
 Extra steps with intermediate variable were added to remove "Unavailable" TPMS sensor state values and keep actual values visible.
 
-If you want to have values in kPa instead of PSI, replace `tpms|round(2)` with `(tpms*14.5)|round(1)` and change units.
+If you want to have values in Psi instead of kPa, replace `tpms|round(2)` with `(tpms*14.5)|round(1)` and change units.
 
 ### Display
 Grid Lovelace card can be used to display the data: 
