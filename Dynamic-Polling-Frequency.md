@@ -43,6 +43,7 @@ Again, read [this page](https://github.com/alandtse/tesla/wiki/Polling-policy) i
     - delay: '00:01:00'
     - service: tesla_custom.polling_interval
       data:
+        vin: "{{ state_attr('binary_sensor.' ~ trigger.entity_id.split('.')[1].split('_')[0] ~ '_online_sensor','vin') }}"
         scan_interval: 30
 ```
 
@@ -63,6 +64,7 @@ We also adjust the polling interval down to 30 seconds on HA startup if the car 
     - delay: '00:01:00'
     - service: tesla_custom.polling_interval
       data:
+        vin: "{{ state_attr('binary_sensor.' ~ trigger.entity_id.split('.')[1].split('_')[0] ~ '_online_sensor','vin') }}"
         scan_interval: 30
 ```
 
@@ -79,6 +81,7 @@ When the charger is connected, we adjust the _Polling Interval_ down to ensure w
   action:
     - service: tesla_custom.polling_interval
       data:
+        vin: "{{ state_attr('binary_sensor.' ~ trigger.entity_id.split('.')[1].split('_')[0] ~ '_online_sensor','vin') }}"
         scan_interval: 30
 ```
 When the charger has been disconnected for some minutes, and we are not driving, we adjust the _Polling Interval_ up to ensure the car is allowed to sleep.
@@ -98,6 +101,7 @@ When the charger has been disconnected for some minutes, and we are not driving,
   action:
     - service: tesla_custom.polling_interval
       data:
+        vin: "{{ state_attr('binary_sensor.' ~ trigger.entity_id.split('.')[1].split('_')[0] ~ '_online_sensor','vin') }}"
         scan_interval: 660
 ```
 
@@ -114,6 +118,7 @@ When the car starts driving, we adjust the polling interval down
   action:
     - service: tesla_custom.polling_interval
       data:
+        vin: "{{ state_attr('binary_sensor.' ~ trigger.entity_id.split('.')[1].split('_')[0] ~ '_online_sensor','vin') }}"
         scan_interval: 30
 ```
 After the car is parked for a while without a connected charger, we adjust the _Polling Interval_ up to allow the car to sleep.
@@ -133,6 +138,7 @@ After the car is parked for a while without a connected charger, we adjust the _
   action:
     - service: tesla_custom.polling_interval
       data:
+        vin: "{{ state_attr('binary_sensor.' ~ trigger.entity_id.split('.')[1].split('_')[0] ~ '_online_sensor','vin') }}"
         scan_interval: 660
 
 ```
