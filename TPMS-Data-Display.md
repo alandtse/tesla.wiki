@@ -1,4 +1,6 @@
 With version 2.0 of this integration it is now possible to use now exposed vehicle_data to display TPMS sensors (or other data) in HASS.
+### Update Nov 2023
+As of version 3.4 TPMS sensors are available directly, the solution below is obsolete.
 
 ### Preparation
 - Navigate to **Configuration -> Devices & Services** page in Home Assistant.
