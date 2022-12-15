@@ -1,4 +1,8 @@
-### The below information is still true but there is now an entity for venting and closing the windows. 
+# Update Nov 2023
+
+As of version 3.1 a Window cover is available directly, the solution below is obsolete.
+
+***
 
 Service call to Vent:
 ```
