@@ -1,3 +1,5 @@
+### The below information is still true but there is now an entity for venting and closing the windows. 
+
 Service call to Vent:
 ```
 - service: tesla_custom.api
