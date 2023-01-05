@@ -54,3 +54,18 @@ data:
     end_off_peak_time: 420
     wake_if_asleep: true
 ```
+# Using Input Datetime Entity
+
+Input_datetime entities could be used for the scheduled departure / charging time and end off peak time. Start by creating an input_datetime helper in HA  with the TIME selected. We do **not** want the entity to be a "Date", or a "Date and time".
+
+![image](https://user-images.githubusercontent.com/67400055/210863067-d2680f3a-68a1-49a4-a14b-3ee3be5b032c.png)
+
+Use the following template structure in place of the hard-coded time in the custom_api call:
+```
+{{states('input_datetime.<my_entity>')[0:2] | int * 60 + states('input_datetime.<my_entity>')[3:5] | int}}
+```
+
+End result should look close to this:
+```
+departure_time: {{states('input_datetime.<my_entity>')[0:2] | int * 60 + states('input_datetime.<my_entity>')[3:5] | int}}
+```
