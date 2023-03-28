@@ -1,4 +1,4 @@
-Use the share function to send an addresses and media to your Tesla vehicle.
+Use the share function to send an address or media to your Tesla vehicle.
 
 # Getting Your Vehicle's ID
 
