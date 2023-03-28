@@ -29,3 +29,71 @@ data:
 
 The incorrect ID will result in the error `Failed to call service tesla_custom.api. Unknown error`.
 
+# Node-RED Example
+
+Following is an example Node-RED setup that shares an address with a vehicle. Simply replace the vehicle id with your own.
+
+![image](https://user-images.githubusercontent.com/97096/228150500-377a162f-10bc-424e-aa32-f966c74eb06c.png)
+
+```json
+[
+  {
+    "id": "57cf3849b924dc27",
+    "type": "inject",
+    "z": "b8e997033c755179",
+    "name": "California 2",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "CA-2, Tujunga, CA 91042",
+    "payloadType": "str",
+    "x": 750,
+    "y": 80,
+    "wires": [
+      [
+        "343d73c3ec32460a"
+      ]
+    ]
+  },
+  {
+    "id": "343d73c3ec32460a",
+    "type": "api-call-service",
+    "z": "b8e997033c755179",
+    "name": "Share",
+    "server": "3cc72cc1.340094",
+    "version": 5,
+    "debugenabled": false,
+    "domain": "tesla_custom",
+    "service": "api",
+    "areaId": [],
+    "deviceId": [],
+    "entityId": [],
+    "data": "{\t  \"command\": \"SHARE\",\t  \"parameters\": {\t    \"path_vars\": {\t      \"vehicle_id\": 123456789\t    },\t    \"wake_if_asleep\": true,\t    \"type\": \"share_ext_content_raw\",\t    \"locale\": \"en-us\",\t    \"value\": {\t      \"android.intent.extra.TEXT\": payload\t    }\t  }\t}",
+    "dataType": "jsonata",
+    "mergeContext": "",
+    "mustacheAltTags": false,
+    "outputProperties": [],
+    "queue": "none",
+    "x": 950,
+    "y": 80,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "3cc72cc1.340094",
+    "type": "server",
+    "name": "Home Assistant",
+    "addon": true
+  }
+]
+```
+
+
