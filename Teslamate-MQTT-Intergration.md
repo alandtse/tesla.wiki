@@ -8,6 +8,21 @@ However, having a streaming connection to Home Assistant could be very beneficia
 
 To balance this, the Tesla integration for Home Assistant has added support to update its entities via MQTT updates from TeslaMate - thus gaining the benefit of real-time information, while 'outsourcing' the harder challenge of maintaining the streaming API to TeslaMate.
 
+Currently, the following values can be updated via MQTT
+
+* latitude
+* longitude
+* shift_state
+* speed
+* heading
+* is_climate_on
+* inside_temp
+* outside_temp
+* tpms_pressure_fl
+* tpms_pressure_fr
+* tpms_pressure_rl
+* tpms_pressure_rr
+
 ## Requirements
 
 1. A running instance of [TeslaMate](https://github.com/adriankumpf/teslamate)
