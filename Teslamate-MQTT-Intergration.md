@@ -22,6 +22,17 @@ Currently, the following values can be updated via MQTT
 * tpms_pressure_fr
 * tpms_pressure_rl
 * tpms_pressure_rr
+* locked
+* sentry_mode
+* odometer
+* battery_level
+* usable_battery_level
+* charge_energy_added
+* charger_actual_current
+* charger_power
+* charger_voltage
+* time_to_full_charge
+* charge_limit_soc
 
 ## Requirements
 
