@@ -1,10 +1,8 @@
 # TeslaMate MQTT Integration
 
-Currently released in Dev
-
 The Tesla Streaming API is very peculiar. It has limitations such as only allowing one client at a time and improper management could lead to the vehicle not going to sleep.
 
-However, having a streaming connection to Home Assistant could be very beneficial, epically for location data. Realtime location updates could allow Home Assistant to preform functions like opening your garage door when your car is parked in your driveway.
+However, having a streaming connection to Home Assistant could be very beneficial, especially for location data. Real Time location updates could allow Home Assistant to perform functions like opening your garage door when your car is parked in your driveway.
 
 To balance this, the Tesla integration for Home Assistant has added support to update its entities via MQTT updates from TeslaMate - thus gaining the benefit of real-time information, while 'outsourcing' the harder challenge of maintaining the streaming API to TeslaMate.
 
@@ -55,7 +53,7 @@ For advanced users, you could use the bundled version MQTT broker of TeslaMate, 
 You need to determine your Car ID in Tesla Mate. 
 If you only have one Tesla, your car ID will be `1`.
 
-If you have multiple Tesla's configured in TeslaMate, you can do the following to detemine the CarID of each car.
+If you have multiple Tesla's configured in TeslaMate, you can do the following to determine the CarID of each car.
 
 1. In Home Assistant, Navigate to Settings > Devices & Services
 2. Click "Configure" for the MQTT integration
@@ -75,6 +73,7 @@ There is an entry for the odometer, `teslamate/cars/<car ID>/odometer`. Use this
 6. Under "Configuration", Enable the `Teslamate id` entity.
 7. Wait for 30 seconds, then refresh the page
 8. Enter your TeslaMate ID for the Car you are currently viewing (again, most likely this will be `1`)
-9. Click out of the Text Box so home assistant saves the new value.
+9. Click out of the Text Box so Home Assistant saves the new value.
 
 You can confirm the configuration is working by enabling Debug Logs for the Tesla Custom integration. You will see log entries about updating entities from MQTT in the Tesla Logs in Home Assistant.
+
