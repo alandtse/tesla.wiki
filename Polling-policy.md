@@ -62,11 +62,11 @@ _The data will never be updated more frequently than every 10 seconds, as that i
 
 ### Changing the polling interval
 
-There is an integration `polling_interval` that is common for all cars, adjusting this `polling_interval` will affect how often _all_ cars are polled. There is also a `polling_interval` per car that can be set. If the `polling_interval` for a car is set than that polling interval will be used instead of the `polling_interval` for the integration. If you set a low polling interval, you can use the _Polling Switch_ for each car to disable/enable polling of that particular car. 
+There is an integration `polling_interval` that is common for all cars, adjusting this `polling_interval` will affect how often _all_ cars are polled. There is also a `polling_interval` per car that can be set. If the `polling_interval` for a car is set then that polling interval will be used instead of the `polling_interval` for the integration. If you set a low polling interval, you can use the _Polling Switch_ for each car to disable/enable polling of that particular car. 
 
 The `polling_interval` is set as part of the configuration of this integration.
 
-The `polling_interval` can be temporary changed using the tesla_custom.polling_interval service.
+The `polling_interval` can be temporarily changed using the tesla_custom.polling_interval service.
 To change the integration `polling_interval`:
 
 ```
@@ -111,9 +111,9 @@ Note that changing the `polling_interval` using the service call wil _not_ modif
 
 With newer software releases, the car tries very hard to go to sleep. So even if you do a full poll every minute (e.g set `polling_interval` to < 60 seconds), the car will _usually_ go to sleep after being parked for a short while. When a car is woken up, either using the app, an API-call, or physcally by opening a door etc. it will _usually_ go back to sleep after 10-15 minutes, even if you keep on polling it.
 
-However, there has been reports that polling keeps the car awake, so be careful, especially when parked without a charger connected, as the car will use significantly more energy when it is awake than when it sleeps.
+However, there have been reports that polling keeps the car awake, so be careful, especially when parked without a charger connected, as the car will use significantly more energy when it is awake than when it sleeps.
 
-But if you want to keep track of e.g. SOC etc on a regular interval, you need to make sure the car is awake, and wake the car up if it goes to sleep. This can be done using an automation that triggers when the "Online Binary Sensor" turns off to send an API-request to wake it up again. **But be aware that this will drain your battery**.
+But if you want to keep track of, e.g., SOC on a regular interval, you need to make sure the car is awake, and wake the car up if it goes to sleep. This can be done using an automation that triggers when the "Online Binary Sensor" turns off to send an API-request to wake it up again. **But be aware that this will drain your battery**.
 
 Also, it might be tempting to adjust the `polling_interval` to ensure that the data is refreshed more often than every 11 minutes. But keep an eye on the car status to make sure it is allowed to sleep if you lower that interval.
 
@@ -152,12 +152,12 @@ And either
 
 - Sentry mode is on or ...
 - HVAC is on or ...
-- The car was parked or was waked up less than 10 minutes ago or ...
+- The car was parked or was woken up less than 10 minutes ago or ...
 - The car is connected to a charger (even if it is not actively charging)
 
-This will allow you to get more recent data from your car for e.g. statistical purposes as long as a charger is connected.  It will also keep polling the car every `polling_interval` seconds for 10 minutes after you park or after the car is woken.  This is to ensure that you get refreshed data if the car is woken because someone opens a door or unlocks the car without starting the car.
+This will allow you to get more recent data from your car for e.g. statistical purposes as long as a charger is connected.  It will also keep polling the car every `polling_interval` seconds for 10 minutes after you park or after the car is woken up.  This is to ensure that you get refreshed data if the car is woken up because someone opens a door or unlocks the car without starting it.
 
-Since this might keep the car awake and use more energy than allowing the car to sleep, a real cost might incur as the car will need to charge more, and more often.
+Since this might keep the car awake and use more energy than allowing the car to sleep, a real cost might be incurred as the car will need to charge more, and more often.
 
 If the car has been parked for more than 10 minutes, and is not connected to a charger, the same throttle as for the _normal_ policy will be set.
 
