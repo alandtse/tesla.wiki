@@ -77,3 +77,19 @@ There is an entry for the odometer, `teslamate/cars/<car ID>/odometer`. Use this
 
 You can confirm the configuration is working by enabling Debug Logs for the Tesla Custom integration. You will see log entries about updating entities from MQTT in the Tesla Logs in Home Assistant.
 
+To standardize the data, Teslamate  values are converted to imperial before being saved into the integration, since Tesla's API returns imperial units.
+
+If you'd like to display attributes in metric units, the easiest way is to add new sensor templates with the conversion. The following is an example for speed:
+
+`- sensor:
+  - name: "Tesla Speed"
+    device_class: speed
+    unit_of_measurement: "km/h"
+    state: >
+      {% if state_attr('device_tracker.thunderfury_location_tracker', 'speed') == None %}
+        0
+      {% else %}
+        {{ (state_attr('device_tracker.thunderfury_location_tracker', 'speed')  | float * 1.609) | round }}
+      {% endif %}`
+
+This will create a sensor `sensor.tesla_speed` displaying speed in km/h
