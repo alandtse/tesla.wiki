@@ -81,15 +81,16 @@ To standardize the data, Teslamate  values are converted to imperial before bein
 
 If you'd like to display attributes in metric units, the easiest way is to add new sensor templates with the conversion. The following is an example for speed:
 
-`- sensor:
-  - name: "Tesla Speed"
-    device_class: speed
-    unit_of_measurement: "km/h"
-    state: >
-      {% if state_attr('device_tracker.thunderfury_location_tracker', 'speed') == None %}
-        0
-      {% else %}
-        {{ (state_attr('device_tracker.thunderfury_location_tracker', 'speed')  | float * 1.609) | round }}
-      {% endif %}`
+
+    - sensor:
+     - name: "Tesla Speed"
+       device_class: speed
+       unit_of_measurement: "km/h"
+       state: >
+         {% if state_attr('device_tracker.thunderfury_location_tracker', 'speed') == None %}
+           0
+         {% else %}
+           {{ (state_attr('device_tracker.thunderfury_location_tracker', 'speed')  | float * 1.609) | round }}
+         {% endif %}
 
 This will create a sensor `sensor.tesla_speed` displaying speed in km/h
