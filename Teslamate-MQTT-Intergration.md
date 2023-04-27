@@ -73,6 +73,8 @@ There is an entry for the odometer, `teslamate/cars/<car ID>/odometer`. Use this
 6. Under "Configuration", Enable the `Teslamate id` entity.
 7. Wait for 30 seconds, then refresh the page
 8. Enter your TeslaMate ID for the Car you are currently viewing (again, most likely this will be `1`)
+    * You may need to enable the entity when you set the value.
+    * Sample entity for a car named "Onyx" would be `text.onyx_teslamate_id`
 9. Click out of the Text Box so Home Assistant saves the new value.
 
 You can confirm the configuration is working by enabling Debug Logs for the Tesla Custom integration. You will see log entries about updating entities from MQTT in the Tesla Logs in Home Assistant.
