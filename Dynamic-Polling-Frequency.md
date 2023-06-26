@@ -16,7 +16,7 @@ It is strongly recommended to read and understand the information on [this page]
 
 
 # Base config 
-Confiugure the integration with default _Polling Interval_ (660 seconds) and set _Polling Policy_ to _connected_. 
+Configure the integration with default _Polling Interval_ (660 seconds) and set _Polling Policy_ to _connected_. 
 
 # Automations
 Use a set of automations to adjust the _Polling Interval_ based on certain events.
