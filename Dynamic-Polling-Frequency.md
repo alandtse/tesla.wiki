@@ -185,3 +185,55 @@ After the car is parked for a while without a connected charger, we adjust the _
 
 ```
 
+## On wake up
+
+This is a suggested single automation that could be used on it's own without any of the above.  It has two triggers:
+1. Whenever the car asleep state changes to 'off' - This would be detected in 60 seconds, after which we start polling the vehicle every 30 seconds.  If no user is present after 10 minutes, it reverts to the integration default polling interval by setting the polling interval to -1, or remains at 30 seconds if the user present state is 'on'.
+2. Whenever the user present state changes to 'off' - This would be detected within 30 seconds (due to us setting the interval to 30 seconds on wake up).  After no user is present for 10 minutes, the polling interval once again reverts to the integration default polling interval by setting the polling interval to -1
+
+```
+alias: Tesla - Automate Polling Interval
+description: >-
+  When car wakes up, poll every 30 seconds.  Revert to integration default after
+  10 mins if no user present, or if triggered by no user present.
+trigger:
+  - platform: state
+    entity_id:
+      - binary_sensor.your_car_asleep
+    to: "off"
+    id: SleepOff
+  - platform: state
+    entity_id:
+      - binary_sensor.your_car_user_present
+    to: "off"
+    id: UserNotPresent
+condition: []
+action:
+  - if:
+      - condition: trigger
+        id:
+          - SleepOff
+    then:
+      - service: tesla_custom.polling_interval
+        data:
+          vin: YOUR_VIN
+          scan_interval: 30
+  - delay:
+      hours: 0
+      minutes: 10
+      seconds: 0
+      milliseconds: 0
+  - if:
+      - condition: state
+        entity_id: binary_sensor.your_car_user_present
+        state: "off"
+    then:
+      - service: tesla_custom.polling_interval
+        data:
+          vin: YOUR_VIN
+          scan_interval: -1
+mode: restart
+```
+
+
+
