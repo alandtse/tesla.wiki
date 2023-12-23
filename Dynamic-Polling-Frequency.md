@@ -235,5 +235,28 @@ action:
 mode: restart
 ```
 
+### Reducing the awake detection time
+If you need to start gathering data ASAP and don't want the 60 second gap at the start, here is an additional automation to force a data refresh based on your phone's connected bluetooth devices.  You will need:
+* To be running the Home Assistant app on your phone
+* To use the Home Assistant developer page to observe EXACTLY how your Tesla appears in the 'connected_paired_devices' e.g. ''4C:FC:AA:AA:AA:AA (Tesla Model Y)'
+* The sensor name of your bluetooth connections
+
+This is tested with Android, iPhone may differ slightly.
+
+```
+alias: Tesla - Force data update when phone connects to bluetooth
+description: "When the vehicle is seen in the connected bluetooth devices of your phone, force a data refresh"
+trigger:
+  - platform: template
+    value_template: >-
+      {{'4C:FC:AA:AA:AA:AA (Tesla Model Y)' in state_attr('sensor.your_phone_bluetooth_connection','connected_paired_devices') }}
+condition: []
+action:
+  - service: button.press
+    data: {}
+    target:
+      entity_id: button.your_car_force_data_update
+mode: single
+```
 
 
