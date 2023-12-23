@@ -188,7 +188,7 @@ After the car is parked for a while without a connected charger, we adjust the _
 ## On wake up
 
 This is a suggested single automation that could be used on it's own without any of the above.  It has two triggers:
-1. Whenever the car asleep state changes to 'off' - This would be detected in 60 seconds, after which we start polling the vehicle every 30 seconds.  If no user is present after 10 minutes, it reverts to the integration default polling interval by setting the polling interval to -1, or remains at 30 seconds if the user present state is 'on'.
+1. Whenever the car asleep state changes to 'off' - This would be detected in 60 seconds, after which we start polling the vehicle every 30 seconds (or an interval of your choice).  If no user is present after 10 minutes, it reverts to the integration default polling interval by setting the polling interval to -1, or remains at 30 seconds if the user present state is 'on'.
 2. Whenever the user present state changes to 'off' - This would be detected within 30 seconds (due to us setting the interval to 30 seconds on wake up).  After no user is present for 10 minutes, the polling interval once again reverts to the integration default polling interval by setting the polling interval to -1
 
 ```
