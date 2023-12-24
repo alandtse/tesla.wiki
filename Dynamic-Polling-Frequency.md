@@ -193,31 +193,39 @@ This is a suggested single automation that could be used on it's own without any
 
 ```
 alias: Tesla - Automate Polling Interval
-description: >-
-  When car wakes up, poll every 30 seconds.  Revert to integration default after
-  10 mins if no user present, or if triggered by no user present.
+description: When car wakes up, poll every 15 seconds then revert after 10 mins
 trigger:
   - platform: state
     entity_id:
-      - binary_sensor.your_car_asleep
+      - binary_sensor.asleep
     to: "off"
     id: SleepOff
   - platform: state
     entity_id:
-      - binary_sensor.your_car_user_present
+      - binary_sensor.user_present
     to: "off"
     id: UserNotPresent
+  - platform: state
+    entity_id:
+      - binary_sensor.user_present
+    to: "on"
+    id: UserPresent
 condition: []
 action:
   - if:
-      - condition: trigger
-        id:
-          - SleepOff
+      - condition: or
+        conditions:
+          - condition: trigger
+            id:
+              - SleepOff
+          - condition: trigger
+            id:
+              - UserPresent
     then:
       - service: tesla_custom.polling_interval
         data:
-          vin: YOUR_VIN
-          scan_interval: 30
+          vin: LRWYHCFS4PC768284
+          scan_interval: 15
   - delay:
       hours: 0
       minutes: 10
@@ -225,12 +233,12 @@ action:
       milliseconds: 0
   - if:
       - condition: state
-        entity_id: binary_sensor.your_car_user_present
+        entity_id: binary_sensor.user_present
         state: "off"
     then:
       - service: tesla_custom.polling_interval
         data:
-          vin: YOUR_VIN
+          vin: LRWYHCFS4PC768284
           scan_interval: -1
 mode: restart
 ```
