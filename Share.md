@@ -15,7 +15,7 @@ The easiest way to test the share function is to go to Developer Tools > Service
 ```yaml
 service: tesla_custom.api
 data:
-  command: SHARE
+  command: SEND_TO_VEHICLE
   parameters:
     path_vars:
       vehicle_id: 1234567890 # see the "Getting your Vehicle ID" section 
@@ -75,7 +75,7 @@ Following is an example Node-RED setup that shares an address with a vehicle. Si
     "areaId": [],
     "deviceId": [],
     "entityId": [],
-    "data": "{\t  \"command\": \"SHARE\",\t  \"parameters\": {\t    \"path_vars\": {\t      \"vehicle_id\": 123456789\t    },\t    \"wake_if_asleep\": true,\t    \"type\": \"share_ext_content_raw\",\t    \"locale\": \"en-us\",\t    \"value\": {\t      \"android.intent.extra.TEXT\": payload\t    }\t  }\t}",
+    "data": "{\t  \"command\": \"SEND_TO_VEHICLE\",\t  \"parameters\": {\t    \"path_vars\": {\t      \"vehicle_id\": 123456789\t    },\t    \"wake_if_asleep\": true,\t    \"type\": \"share_ext_content_raw\",\t    \"locale\": \"en-us\",\t    \"value\": {\t      \"android.intent.extra.TEXT\": payload\t    }\t  }\t}",
     "dataType": "jsonata",
     "mergeContext": "",
     "mustacheAltTags": false,
