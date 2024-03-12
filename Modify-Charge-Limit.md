@@ -18,13 +18,13 @@ tesla_set_charge_limit_soc:
         wake_if_asleep: true
 ```
 
-This script uses an input_number as the source for the limit, but this can of course be changed to whatever you want.
+This script uses an input_number as the source for the limit, but this can of course be changed to whatever you want. Currently Tesla doesn't allow setting the charge limit below 50%.
 
 ## Input Number
 ```
 my_car_charge_limit:
   name: My Car Charge Limit
-  min: 0
+  min: 50
   max: 100
   step: 5
   icon: mdi:battery
