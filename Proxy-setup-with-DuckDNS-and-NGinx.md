@@ -150,6 +150,17 @@ Subsequently:
 5. Click on "Generate token from URL".
 6. The refresh token will be displayed. Make sure to copy it.
 
+## Set up the Tesla Custom Integration
+
+1. Assuming you are using [HACS](https://hacs.xyz/docs/setup/download): in HACS > Integrations > Explore & Add Repositories search for "Tesla". Add https://github.com/alandtse/tesla as a custom repository.
+2. Restart Home Assistant.
+3. In the HA UI go to "Settings" -> "Devices & Services" then click "+" and search for "Tesla Custom Integration".
+4. In the setup modal, check "Use fleet API proxy" and click "Submit".
+5. On the next page, fill out your e-mail address and the refresh token that you copied in the previous section. Everything else should already be filled out for you.
+6. Click "Submit" to finish setting up the Tesla Custom Integration.
+
+You will now have read-only access to your vehicle(s) and other assets. Just one more step to go:
+
 ## Vehicle Configuration
 
 Steps to repeat for each vehicle:
